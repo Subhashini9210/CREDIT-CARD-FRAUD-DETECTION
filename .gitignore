@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data and generated artifacts
+dataset/creditcard.csv
+models/*.pkl
+models/*.json
+models/*.png

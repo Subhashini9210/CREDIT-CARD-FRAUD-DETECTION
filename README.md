@@ -28,6 +28,15 @@ The target variable is:
 
 > **Note:** The dataset is highly imbalanced because genuine transactions greatly outnumber fraudulent transactions.
 
+Download the dataset and place it at `dataset/creditcard.csv`:
+
+```bash
+python src/download_dataset.py
+```
+
+The downloader uses the public TensorFlow-hosted copy of the dataset. Keep the
+dataset out of source control because it is large.
+
 ## 🛠️ Technologies Used
 
 * **Python**
@@ -124,6 +133,7 @@ Credit-Card-Fraud-Detection/
 │   └── fraud_model.pkl
 │
 ├── src/
+│   ├── download_dataset.py
 │   └── fraud_detection.py
 │
 ├── requirements.txt
@@ -135,28 +145,44 @@ Credit-Card-Fraud-Detection/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/Credit-Card-Fraud-Detection.git
+git clone https://github.com/Subhashini9210/CREDIT-CARD-FRAUD-DETECTION.git
 ```
 
 ### 2. Navigate to the project
 
 ```bash
-cd Credit-Card-Fraud-Detection
+cd CREDIT-CARD-FRAUD-DETECTION
 ```
 
 ### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Jupyter Notebook
+### 4. Download the dataset
+
+```bash
+python src/download_dataset.py
+```
+
+### 5. Train and evaluate the models
+
+```bash
+python src/fraud_detection.py
+```
+
+This performs a stratified train/test split, applies robust scaling and SMOTE
+only to training data, trains three classifiers, and saves the best model plus
+plots and metrics in `models/`.
+
+### 6. Optional Jupyter workflow
 
 ```bash
 jupyter notebook
 ```
 
-Open the `fraud_detection.ipynb` notebook and run the cells.
+Open `notebook/fraud_detection.ipynb` and run the cells.
 
 ## 👩‍💻 Author
 
